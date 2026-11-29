@@ -61,6 +61,54 @@
 @source "../components/contact/ContactForm.tsx";
 @source "../components/blog/BlogParts.tsx";
 @source "../components/blog/ArticleView.tsx";
+@source "../components/demo";
+@source "../app/home-demo/page.tsx";
+@source "../components/demo2";
+@source "../app/home-demo-2/page.tsx";
+/* the footer of demo 2 (.d2-footer) is dark in both modes */
+@custom-variant night (&:where(.d2-page[data-theme="dark"], .d2-page[data-theme="dark"] *, .d2-footer, .d2-footer *));
+
+/* Homepage demo 2: rounded search box (a drop-down panel on small screens) and a slowly moving wave */
+.d2-search > div > div:last-child { border-color: transparent; border-radius: 999px; background: #f1f3f6; overflow: hidden; }
+.d2-search > div > div:last-child:focus-within { border-color: #01aef1; }
+.dcore-wave { animation: dcore-wave 9s ease-in-out infinite alternate; transform-origin: right center; mask-image: radial-gradient(ellipse 28% 52% at 68% 46%, transparent 55%, #000 100%); }
+@media (max-width: 860px) { .dcore-wave { mask-image: radial-gradient(ellipse 60% 30% at 50% 24%, transparent 55%, #000 100%); } }
+/* colours of the category switch (components/demo2/CategorySwitch.tsx): light first, then dark */
+.dcore-switch {
+  --sw-bg: linear-gradient(#01aef10f 1px, transparent 1px) 0 0 / 34px 34px, linear-gradient(90deg, #01aef10f 1px, transparent 1px) 0 0 / 34px 34px, linear-gradient(180deg, #f4faff, #e3f2fd);
+  --sw-title: #04243a; --sw-text: #4a6278; --sw-line: #c5dcec; --sw-pill: #ffffff; --sw-btn-hover: #ffffff;
+  --sw-screen: linear-gradient(135deg, #ffffff, #eef8ff); --sw-screen-line: #9fd8f6; --sw-screen-shadow: 0 24px 50px -28px rgba(10, 90, 133, 0.45);
+  --sw-card-line: #d5e7f4; --sw-ok: #087a45;
+  --sw-chassis: linear-gradient(180deg, #ffffff, #e6eef5 45%, #cfdce8); --sw-chassis-line: #b4c8d8; --sw-chassis-shadow: 0 30px 44px -26px rgba(10, 60, 95, 0.5), inset 0 1px 0 #ffffff;
+  --sw-rail-line: #b9ccdb; --sw-screw: radial-gradient(circle at 35% 35%, #ffffff, #8a9dac);
+  --sw-muted: #55708a; --sw-label: #04243a; --sw-active: #0077a8; --sw-led: #12b76a; --sw-led-off: #04243a26;
+  --sw-jack: #ffffff; --sw-jack-line: #a9c2d6; --sw-icon: none;
+}
+.d2-page[data-theme="dark"] .dcore-switch {
+  --sw-bg: linear-gradient(#ffffff08 1px, transparent 1px) 0 0 / 34px 34px, linear-gradient(90deg, #ffffff08 1px, transparent 1px) 0 0 / 34px 34px, #04243a;
+  --sw-title: #ffffff; --sw-text: #ffffffb3; --sw-line: #ffffff2e; --sw-pill: #ffffff0f; --sw-btn-hover: #04243a;
+  --sw-screen: linear-gradient(135deg, #0a3a5a, #062c47); --sw-screen-line: #01aef155; --sw-screen-shadow: 0 0 50px -14px rgba(1, 174, 241, 0.55);
+  --sw-card-line: #ffffff; --sw-ok: #3ee08f;
+  --sw-chassis: linear-gradient(180deg, #26455c, #132d41 45%, #0c2234); --sw-chassis-line: #ffffff26; --sw-chassis-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 #ffffff33;
+  --sw-rail-line: #00000055; --sw-screw: radial-gradient(circle at 35% 35%, #e8eef3, #5d6f7d);
+  --sw-muted: #ffffff80; --sw-label: #ffffffcc; --sw-active: #01aef1; --sw-led: #3ee08f; --sw-led-off: #ffffff33;
+  --sw-jack: #04111c; --sw-jack-line: #000000aa; --sw-icon: invert(1);
+}
+/* demo 2 in dark mode: the parts shared with the shop (search box, brand row), the page behind and the browser controls */
+body:has(.d2-page[data-theme="dark"]) { background: #061c2e; color-scheme: dark; }
+.d2-page[data-theme="dark"] .d2-search > div > div:last-child { background: #ffffff14; }
+.d2-page[data-theme="dark"] .d2-search input, .d2-page[data-theme="dark"] .d2-search input + button, .d2-page[data-theme="dark"] .d2-search > div > div:last-child button { background: transparent; color: #ffffff; }
+.d2-page[data-theme="dark"] .d2-search input::placeholder { color: #ffffff80; }
+.d2-page[data-theme="dark"] .dcore-brands > div:first-child { background: linear-gradient(90deg, #061c2e, transparent); }
+.d2-page[data-theme="dark"] .dcore-brands > div:nth-child(2) { background: linear-gradient(270deg, #061c2e, transparent); }
+.d2-footer { color-scheme: dark; }
+/* light running through the cable of the category switch */
+.dcore-signal { stroke-dasharray: 3 26; animation: dcore-signal 0.9s linear infinite; }
+@keyframes dcore-signal { from { stroke-dashoffset: 29; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .dcore-signal { animation: none; } }
+@keyframes dcore-wave { from { transform: scaleY(1); } to { transform: scaleY(1.08) translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .dcore-wave { animation: none; } }
+
 
 /* ---- design tokens of the shop (values read from the original theme) ---- */
 @theme {
