@@ -67,6 +67,9 @@
 @source "../app/home-demo-2/page.tsx";
 @source "../app/category-demo";
 @source "../app/category-admin/page.tsx";
+@source "../app/product-demo";
+@source "../app/product-demo-2";
+@source "../components/demo2/product";
 @source "../components/category-admin";
 /* the footer of demo 2 (.d2-footer) is dark in both modes */
 @custom-variant night (&:where(.d2-page[data-theme="dark"], .d2-page[data-theme="dark"] *, .d2-footer, .d2-footer *));
@@ -117,6 +120,19 @@ body:has(.d2-page[data-theme="dark"]) { background: #061c2e; color-scheme: dark;
 /* category demo: the chat button and the end of the page make room for the floating quote bar */
 body:has(.d2-quotebar) button[aria-label="Chat with us"] { bottom: 88px; }
 body:has(.d2-quotebar) .d2-footer { padding-bottom: 64px; }
+/* product demo: the description written in the ERP is plain HTML */
+.pdemo-text { font-size: 15px; line-height: 1.8; font-weight: 400; overflow-wrap: anywhere; }
+.pdemo-text p { margin: 0 0 10px; }
+.pdemo-text h2, .pdemo-text h3 { font-weight: 800; margin: 18px 0 8px; font-size: 18px; line-height: 1.3; }
+.pdemo-text ul { list-style: none; padding: 0; margin: 0 0 12px; }
+.pdemo-text li { position: relative; padding-left: 22px; margin-bottom: 5px; }
+.pdemo-text li::before { content: ""; position: absolute; left: 4px; top: 0.7em; width: 7px; height: 7px; border-radius: 50%; background: #01aef1; }
+.pdemo-text table { border-collapse: collapse; display: block; max-width: 100%; overflow-x: auto; }
+.pdemo-text td, .pdemo-text th { border: 1px solid #d3e5f2; padding: 6px 10px; }
+.pdemo-text a { color: #0189bc; text-decoration: underline; }
+.pdemo-text img { max-width: 100%; height: auto; }
+.d2-noscroll { scrollbar-width: none; -ms-overflow-style: none; }
+.d2-noscroll::-webkit-scrollbar { display: none; }
 /* light running through the cable of the category switch */
 .dcore-signal { stroke-dasharray: 3 26; animation: dcore-signal 0.9s linear infinite; }
 @keyframes dcore-signal { from { stroke-dashoffset: 29; } to { stroke-dashoffset: 0; } }
