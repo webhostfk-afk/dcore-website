@@ -65,6 +65,9 @@
 @source "../app/home-demo/page.tsx";
 @source "../components/demo2";
 @source "../app/home-demo-2/page.tsx";
+@source "../app/category-demo";
+@source "../app/category-admin/page.tsx";
+@source "../components/category-admin";
 /* the footer of demo 2 (.d2-footer) is dark in both modes */
 @custom-variant night (&:where(.d2-page[data-theme="dark"], .d2-page[data-theme="dark"] *, .d2-footer, .d2-footer *));
 
@@ -111,6 +114,9 @@ body:has(.d2-page[data-theme="dark"]) { background: #061c2e; color-scheme: dark;
 @supports not selector(::-webkit-scrollbar) {
   .d2-scroll { scrollbar-width: thin; scrollbar-color: #01aef1 transparent; }
 }
+/* category demo: the chat button and the end of the page make room for the floating quote bar */
+body:has(.d2-quotebar) button[aria-label="Chat with us"] { bottom: 88px; }
+body:has(.d2-quotebar) .d2-footer { padding-bottom: 64px; }
 /* light running through the cable of the category switch */
 .dcore-signal { stroke-dasharray: 3 26; animation: dcore-signal 0.9s linear infinite; }
 @keyframes dcore-signal { from { stroke-dashoffset: 29; } to { stroke-dashoffset: 0; } }

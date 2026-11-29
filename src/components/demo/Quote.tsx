@@ -9,7 +9,7 @@ export type QuoteItem = { id: string; name: string; image: string; price: string
 
 const store = createPersistentStore<QuoteItem[]>("dcore-demo-quote", []);
 
-type Ctx = { items: QuoteItem[]; add: (p: Omit<QuoteItem, "qty">) => void; open: () => void };
+type Ctx = { items: QuoteItem[]; add: (p: Omit<QuoteItem, "qty">) => void; remove: (id: string) => void; setQty: (id: string, qty: number) => void; open: () => void };
 const Quote = createContext<Ctx | null>(null);
 export const useQuote = () => {
   const c = useContext(Quote);
@@ -105,8 +105,10 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
     const list = store.getSnapshot();
     if (!list.some((i) => i.id === p.id)) store.set([...list, { ...p, qty: 1 }]);
   };
+  const remove: Ctx["remove"] = (id) => store.set(store.getSnapshot().filter((i) => i.id !== id));
+  const setQty: Ctx["setQty"] = (id, qty) => store.set(store.getSnapshot().map((i) => (i.id === id ? { ...i, qty: Math.max(1, qty) } : i)));
   return (
-    <Quote.Provider value={{ items, add, open: () => setShown(true) }}>
+    <Quote.Provider value={{ items, add, remove, setQty, open: () => setShown(true) }}>
       {children}
       {shown && <Drawer items={items} onClose={() => setShown(false)} />}
     </Quote.Provider>

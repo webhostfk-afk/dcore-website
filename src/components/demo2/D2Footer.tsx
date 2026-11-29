@@ -44,7 +44,7 @@ const COLUMNS = [
     title: "Company",
     links: [
       { label: "About Us", href: "/about-us" },
-      { label: "Projects", href: "#projects" },
+      { label: "Projects", href: "/home-demo-2#projects" },
       { label: "Brands", href: "/brands" },
       { label: "Blog", href: "/blog" },
       { label: "Contact Us", href: "/contact" },
@@ -108,9 +108,9 @@ export default function D2Footer() {
             <h2 className="mt-[6px] text-[30px] leading-[38px] font-extrabold max-[560px]:text-[23px] max-[560px]:leading-[31px]">Looking for a product?</h2>
             <p className="mt-[6px] text-[14px] leading-[23px] font-normal text-white">Check prices, compare models and ask for one quotation for all of them.</p>
             <div className="mt-[20px] flex flex-wrap gap-[10px]">
-              <a href="#products" className={`${pill} bg-white text-[#04243a] hover:bg-[#04243a] hover:text-white`}>
+              <Link href="/home-demo-2#products" className={`${pill} bg-white text-[#04243a] hover:bg-[#04243a] hover:text-white`}>
                 Browse Products
-              </a>
+              </Link>
               <a href={whatsapp("Hello, I am looking for a product.")} target="_blank" rel="noopener noreferrer" className={`${pill} border border-white hover:bg-white hover:text-[#04243a]`}>
                 WhatsApp Us
               </a>

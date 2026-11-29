@@ -8,8 +8,8 @@ import { useQuote } from "@/components/demo/Quote";
 
 const COMPANY = [
   { label: "About Us", href: "/about-us" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Projects", href: "#projects" },
+  { label: "Solutions", href: "/home-demo-2#solutions" },
+  { label: "Projects", href: "/home-demo-2#projects" },
   { label: "Brands", href: "/brands" },
   { label: "Blog", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
