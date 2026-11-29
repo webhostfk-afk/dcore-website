@@ -63,7 +63,7 @@ function ShopMenu({ active, set }: { active: Menu; set: (m: Menu) => void }) {
       </button>
       {on && (
         <div className="dcore-fade absolute inset-x-0 top-full z-[10] px-[15px]">
-          <div className="mx-auto grid max-h-[calc(100dvh-150px)] w-full max-w-[1180px] grid-cols-4 gap-x-[24px] gap-y-[20px] overflow-y-auto rounded-b-[16px] border border-[#0000001a] bg-white p-[24px] text-left shadow-[0_30px_50px_-22px_rgba(0,39,65,0.45)] night:border-[#ffffff1f] night:bg-[#0b2e48]">
+          <div className="d2-scroll mx-auto grid max-h-[calc(100dvh-150px)] w-full max-w-[1180px] grid-cols-4 gap-x-[24px] gap-y-[20px] overflow-y-auto rounded-b-[16px] border border-[#0000001a] bg-white p-[24px] text-left shadow-[0_30px_50px_-22px_rgba(0,39,65,0.45)] night:border-[#ffffff1f] night:bg-[#0b2e48]">
             {home.menu.map((c) => (
               <div key={c.href}>
                 <Link href={c.href} onClick={() => set(null)} className="block text-[15px] leading-[24px] font-bold text-[#01aef1] hover:underline">
@@ -172,7 +172,7 @@ export default function Demo2Header() {
       </div>
 
       {menu === "all" && (
-        <nav aria-label="Menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-150px)] overflow-y-auto border-t border-[#0000000f] night:border-[#ffffff14] bg-white night:bg-[#0b2e48] p-[15px] shadow-[0_24px_40px_-20px_rgba(0,0,0,0.35)] min-[1024px]:hidden">
+        <nav aria-label="Menu" className="d2-scroll absolute inset-x-0 top-full max-h-[calc(100dvh-150px)] overflow-y-auto border-t border-[#0000000f] night:border-[#ffffff14] bg-white night:bg-[#0b2e48] p-[15px] shadow-[0_24px_40px_-20px_rgba(0,0,0,0.35)] min-[1024px]:hidden">
           {[
             { title: "Company", links: [...COMPANY, { label: "PC Builder", href: "/pc-builder" }] },
             { title: "Shop", links: SHOP },

@@ -102,6 +102,15 @@ body:has(.d2-page[data-theme="dark"]) { background: #061c2e; color-scheme: dark;
 .d2-page[data-theme="dark"] .dcore-brands > div:first-child { background: linear-gradient(90deg, #061c2e, transparent); }
 .d2-page[data-theme="dark"] .dcore-brands > div:nth-child(2) { background: linear-gradient(270deg, #061c2e, transparent); }
 .d2-footer { color-scheme: dark; }
+/* demo 2 menus: a slim scroll bar in the brand blue (the standard properties are only for browsers without ::-webkit-scrollbar,
+   because Chrome would otherwise ignore the rounded bar below) */
+.d2-scroll::-webkit-scrollbar { width: 5px; }
+.d2-scroll::-webkit-scrollbar-track { margin-block: 10px; background: transparent; }
+.d2-scroll::-webkit-scrollbar-thumb { border-radius: 999px; background: linear-gradient(180deg, #01aef1, #0189bc); }
+.d2-scroll::-webkit-scrollbar-thumb:hover { background: #0189bc; }
+@supports not selector(::-webkit-scrollbar) {
+  .d2-scroll { scrollbar-width: thin; scrollbar-color: #01aef1 transparent; }
+}
 /* light running through the cable of the category switch */
 .dcore-signal { stroke-dasharray: 3 26; animation: dcore-signal 0.9s linear infinite; }
 @keyframes dcore-signal { from { stroke-dashoffset: 29; } to { stroke-dashoffset: 0; } }
